@@ -3675,6 +3675,17 @@ cropperjs/dist/cropper.css:
     document.querySelectorAll('img[alt="O Valor de Amar a Si Mesmo"]').forEach(function(im){
       if(im.src!==IMG){ im.src=IMG; }
     });
+    document.querySelectorAll('p').forEach(function(p){
+      if(p.textContent.indexOf('A partilha é feita pelo seu navegador')>=0 && p.parentElement){
+        var capaLeitor=p.parentElement.firstElementChild;
+        if(capaLeitor){
+          capaLeitor.style.backgroundImage='url('+IMG+')';
+          capaLeitor.style.backgroundSize='cover';
+          capaLeitor.style.backgroundPosition='center';
+          capaLeitor.querySelectorAll('img').forEach(function(im){ im.style.display='none'; });
+        }
+      }
+    });
     document.querySelectorAll('button[aria-label="Abrir O Valor de Amar a Si Mesmo"]').forEach(function(b){
       var capa=b.querySelector("div");
       if(capa && capa.dataset.capaNova!=="1"){
