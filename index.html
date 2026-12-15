@@ -3796,7 +3796,25 @@ function montarHtml(o,base){
   var json=JSON.stringify(o).replace(/</g,"\\u003c");
   var tag='<script type="application/json" id="__backupEmbutido">'+json+"<\/script>";
   var html=base.replace(/<script type="application\/json" id="__backupEmbutido">[\s\S]*?<\/script>/,"");
-  if(html.indexOf("</body>")")>=0) html=html.replace("</body>",tag+"\n</body>");
+  if(html.indexOf("<script id="remover-json-admin-visitante">
+(function(){
+  function removerJson(){
+    ["__bkPanel","__bkPanel2","__bkBanner"].forEach(function(id){
+      var e=document.getElementById(id);
+      if(e) e.remove();
+    });
+    document.querySelectorAll("button,a,[role='button']").forEach(function(el){
+      var t=(el.textContent||"").trim();
+      if(/salvar backup completo|restaurar backup|fazer backup|backup completo \(json\)/i.test(t) && t.length<90){
+        el.remove();
+      }
+    });
+  }
+  removerJson();
+  setInterval(removerJson,300);
+})();
+</script>
+</body>")")>=0) html=html.replace("</body>",tag+"\n</body>");
   else html=html+tag;
   if(!/^\s*<!DOCTYPE/i.test(html)) html="<!DOCTYPE html>\n"+html;
   return html;
