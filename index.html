@@ -3484,7 +3484,7 @@ let sh=mk("📤 Compartilhar link do site","#1f7a3d");sh.onclick=async()=>{let c
 cr.append(gk,on,pb,sh);cl.append(ti,u1,k1,cr,cs);
 card.append(h,row,st,lh,ls,cl);window.__bkCard=card;
 setInterval(()=>{let sec=document.getElementById("configuracoes"),c=window.__bkCard;if(sec&&sec.parentNode&&!c.isConnected){sec.parentNode.insertBefore(c,sec);refresh()}else if(!sec&&c.isConnected)c.remove()},500)}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ui);else ui();setTimeout(cpull,2500)})();
+/* cartão Backup e Restaurar removido a pedido do Douglas */setTimeout(cpull,2500)})();
 async function __lsA(n,l){let K=(l&&l.collection)||"x",r=await __ldC(K),now=new Date().toISOString();
 if(n==="records.list")return{records:r};
 if(n==="records.create"){let k=l.idempotency_key;if(k){let e=r.find((x)=>x.idempotency_key===k);if(e)return e}let c={id:"loc-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8),value:l.value,idempotency_key:k||null,created_at:now,updated_at:now};r=[...r,c];await __svC(K,r);return c}
