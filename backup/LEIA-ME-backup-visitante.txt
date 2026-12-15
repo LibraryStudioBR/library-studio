@@ -1,0 +1,39 @@
+LIBRARY STUDIO — BACKUP SÓ DO ADMIN
+==========================================
+
+O QUE A PESSOA VISITANTE PODE FAZER
+- Ler as publicações, ver vídeos e baixar materiais.
+- Os itens em "Baixados" ficam guardados no aparelho dela.
+- A pessoa visitante NÃO edita. O Editor é só do Admin (dono) logado.
+  Isso protege o seu trabalho.
+
+DECISÃO DO DOUGLAS (15/12/2026): só o Admin salva backup.
+A pessoa visitante NÃO vê os botões de backup. Ela só lê,
+assiste ao vídeo em Libras e baixa materiais.
+
+COMO O ADMIN GUARDA O BACKUP (NÃO PERDER)
+1. Abrir o Library Studio no Chrome e entrar como Admin.
+   Os botões de backup só aparecem com o Admin logado.
+2. Tocar no botão azul "💾 Salvar backup completo".
+3. Tocar no botão azul "⬇ Baixar backup em JSON".
+   (Testado no celular do Douglas: esse botão funciona.
+    O botão verde HTML pode não baixar no Chrome do Android.)
+4. Guardar o arquivo que baixa, na pasta Downloads:
+   LibraryStudio-backup-completo-AAAA-MM-DD_HHhMM.json
+
+COMO RESTAURAR EM OUTRO APARELHO
+1. Abrir o Library Studio no outro aparelho.
+2. Tocar em "♻ Restaurar backup".
+3. Escolher o arquivo de backup (.json) guardado e confirmar.
+   Pronto: tudo volta igual.
+
+SEGURANÇA
+- O backup do visitante NÃO leva a sua senha de Admin.
+- O backup do visitante NÃO leva a chave secreta da nuvem.
+- Você, dono: para o seu backup completo, use
+  Configurações > "💾 Backup e Restaurar" (só Admin).
+
+AVISO IMPORTANTE
+- Salvar só no navegador não é backup. Se limpar o navegador
+  ou trocar de aparelho, perde.
+- Backup de verdade é o arquivo guardado fora do navegador.

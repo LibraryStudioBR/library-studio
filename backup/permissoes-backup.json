@@ -1,0 +1,37 @@
+{
+    "dono": "Douglas, administrador e dono do sistema",
+    "importante": "Salvar somente o arquivo HTML pode deixar de fora os conte\u00fados cadastrados pelo navegador. \u00c9 necess\u00e1rio configurar o armazenamento online e os backups separados.",
+    "permissoes": {
+        "baixar_backup_completo": {
+            "administrador": true,
+            "aluno": false,
+            "professor": false,
+            "visitante": false
+        },
+        "configurar_a_nuvem": {
+            "administrador": true,
+            "aluno": false,
+            "professor": false,
+            "visitante": false
+        },
+        "gerenciar_usuarios": {
+            "administrador": true,
+            "aluno": false,
+            "professor": false,
+            "visitante": false
+        },
+        "restaurar_o_sistema": {
+            "administrador": true,
+            "aluno": false,
+            "professor": false,
+            "visitante": false
+        },
+        "salvar_suas_aulas": {
+            "administrador": true,
+            "aluno": false,
+            "professor": true,
+            "visitante": false
+        }
+    },
+    "titulo": "Quem pode controlar o backup?"
+}
