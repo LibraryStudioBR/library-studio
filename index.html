@@ -3991,8 +3991,8 @@ setInterval(visitante,60000);
 </script>
 <style id="protecao-mais-forte-estilo">
 @media print{body{display:none!important}}
-body.ls-visitante-protegido{user-select:none;-webkit-user-select:none}
-body.ls-visitante-protegido input,body.ls-visitante-protegido textarea{user-select:text;-webkit-user-select:text}
+body.ls-visitante-protegido,body.ls-visitante-protegido *{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important}
+body.ls-visitante-protegido input,body.ls-visitante-protegido textarea{user-select:text!important;-webkit-user-select:text!important}
 body.ls-visitante-protegido img{-webkit-user-drag:none;user-drag:none}
 </style>
 <script id="protecao-mais-forte">
