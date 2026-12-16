@@ -3767,7 +3767,7 @@ function limparBlob(state){
   try{
     var o=JSON.parse(state||"null"); if(!o) return state;
     function limpaPub(p){ if(!p) return; ["videoObject","coverObject"].forEach(function(k){ if(typeof p[k]==="string"&&p[k].indexOf("blob:")===0) delete p[k]; }); if(p.attachment&&typeof p.attachment.url==="string"&&p.attachment.url.indexOf("blob:")===0) delete p.attachment; }
-    (o.pubs||[]).forEach(limpaPub); (o.news||[]).forEach(limpaPub); (o.exploreItems||[]).forEach(limpaPub);
+    (o.pubs||[]).forEach(limpaPub); (o.news||[]).forEach(limpaPub); (o.exploreItems||[]).forEach(limpaPub); ["dictVideos","dictPhotos"].forEach(function(k){ var m=o[k]||{}; Object.keys(m).forEach(function(id){ if(m[id]&&typeof m[id].url==="string"&&m[id].url.indexOf("blob:")===0) delete m[id]; }); });
     return JSON.stringify(o);
   }catch(e){return state;}
 }
@@ -3812,7 +3812,7 @@ async function snapshot(){
   var c=await lerColecoes();
   var state=limparBlob(localStorage.getItem("libraryStudio:state"));
   var pubState=null;
-  try{var o=JSON.parse(state||"null"); if(o) pubState=JSON.stringify({pubs:o.pubs,news:o.news,events:o.events,exploreItems:o.exploreItems});}catch(e){}
+  try{var o=JSON.parse(state||"null"); if(o) pubState=JSON.stringify({pubs:o.pubs,news:o.news,events:o.events,exploreItems:o.exploreItems,dictVideos:o.dictVideos||{},dictPhotos:o.dictPhotos||{}});}catch(e){}
   return {
     sync:{t:Date.now(),c:c,state:state},
     pub:{t:Date.now(),c:c.filter(function(x){return PUBC.indexOf(x[0])>=0;}),state:pubState}
