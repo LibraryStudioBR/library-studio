@@ -3977,8 +3977,8 @@ function montarBotao(){
   wrap.appendChild(st); wrap.appendChild(btn);
   document.body.appendChild(wrap);
   setInterval(function(){
-    wrap.style.display=(ehAdmin()||location.hash.indexOf("nuvem")>=0)?"flex":"none";
-    if(ehAdmin()||location.hash.indexOf("nuvem")>=0) iniciarFirebase();
+    wrap.style.display=ehAdmin()?"flex":"none";
+    if(ehAdmin()) iniciarFirebase();
   },500);
   setInterval(function(){enviarSeMudou(false);},5000);
   atualizarBotao();
@@ -4000,7 +4000,6 @@ body.ls-visitante-protegido img{-webkit-user-drag:none;user-drag:none}
 "use strict";
 function ehDono(){
   try{
-    if(location.hash.indexOf("nuvem")>=0) return true;
     if(document.querySelector('[aria-label^="Admin logado"]')) return true;
     var r=document.getElementById("root"), t=r?(r.textContent||""):"";
     return t.indexOf("Editor de Publicações")>=0||t.indexOf("Editar Publicação")>=0||t.indexOf("Configurações do Admin")>=0||t.indexOf("edição ativa")>=0||t.indexOf("Cartão de Capa")>=0;
