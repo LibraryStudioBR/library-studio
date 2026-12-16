@@ -3930,7 +3930,7 @@ function hashAtual(){
   return s.length+":"+h;
 }
 async function enviarSeMudou(primeira){
-  if(!usuario||!ehAdmin()) return;
+  if(!usuario) return;
   var h=hashAtual();
   if(primeira||h!==ultimoHash){ ultimoHash=h; await enviar(false); }
 }
@@ -3977,8 +3977,8 @@ function montarBotao(){
   wrap.appendChild(st); wrap.appendChild(btn);
   document.body.appendChild(wrap);
   setInterval(function(){
-    wrap.style.display=ehAdmin()?"flex":"none";
-    if(ehAdmin()) iniciarFirebase();
+    wrap.style.display=(ehAdmin()||location.hash.indexOf("nuvem")>=0)?"flex":"none";
+    if(ehAdmin()||location.hash.indexOf("nuvem")>=0) iniciarFirebase();
   },500);
   setInterval(function(){enviarSeMudou(false);},5000);
   atualizarBotao();
