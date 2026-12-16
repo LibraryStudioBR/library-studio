@@ -1,0 +1,61 @@
+GUIA SIMPLES - Library Studio
+Como adicionar, salvar e não perder nenhum conteúdo no Editor
+
+LINK ÚNICO CERTO
+https://librarystudiobr.github.io/library-studio/
+Não usar link antigo do Netlify. Não usar arquivo local como link do visitante.
+
+QUEM FAZ O QUÊ
+- Douglas, dono Admin: entra no Editor, adiciona, muda e salva.
+- Visitante: só lê e assiste. Não baixa, não copia, não edita, não vê JSON nem backup.
+
+COMO ADICIONAR CONTEÚDO
+1. Abrir o link certo.
+2. Clicar em LOGIN e entrar como Admin.
+3. Abrir o Editor.
+4. Criar ou atualizar: livro, brochura, artigo, vídeo ou áudio.
+5. Escrever título e texto.
+6. Adicionar imagem de capa, se tiver.
+7. Para vídeo: escolher arquivo MP4.
+8. Para PDF: anexar o PDF na publicação.
+9. Conferir tudo na tela.
+
+DICIONÁRIO A-Z
+1. Abrir Dicionário A-Z no Editor.
+2. Escrever a palavra.
+3. Escrever significado principal.
+4. Escrever outro significado, que aparece em vermelho.
+5. Escrever explicação simples.
+6. Adicionar vídeo em Libras MP4, se tiver.
+7. Salvar a palavra.
+
+COMO SALVAR COM SEGURANÇA
+1. Clicar em Salvar e Publicar.
+2. Esperar aparecer Salvo com a hora.
+3. A nuvem e o banco de dados guardam automático.
+4. O visitante vê no mesmo link, sem outro link.
+5. Não fechar antes de aparecer Salvo.
+
+CÓPIA FORA DO NAVEGADOR
+- O site completo e os vídeos estão salvos no GitHub e em cópia ZIP com o Douglas e com a Muse.
+- Não apagar ZIP, pasta backup do GitHub nem projetos do Firebase.
+- Dados só no navegador podem sumir se limpar dados do site ou trocar de aparelho. Por isso o salvamento certo é Editor + Salvar e Publicar + nuvem.
+
+DEPOIS DE SALVAR, CONFERIR
+1. Abrir o link como visitante, sem login.
+2. Apertar Ctrl + F5 no PC.
+3. Conferir contador da Biblioteca: hoje 8 publicações.
+4. Conferir Dicionário A-Z: hoje 8 palavras.
+5. Abrir a publicação nova e ver texto, imagem, vídeo ou PDF.
+6. Abrir Ver em Libras e conferir o vídeo.
+7. Se não aparecer, voltar ao Editor, salvar de novo e esperar Salvo.
+
+VÍDEO ANTIGO QUE NÃO TOCA PARA VISITANTE
+- Escolher o MP4 de novo no Editor.
+- Clicar em Salvar e Publicar.
+- Esperar Salvo.
+- Testar como visitante.
+- Vídeo muito grande: mandar o MP4 para a Muse no chat.
+
+REGRA DE OURO
+Admin adiciona e salva. Nuvem guarda. Visitante vê completo no mesmo link e só assiste.
