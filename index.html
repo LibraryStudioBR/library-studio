@@ -3887,7 +3887,11 @@ function montarBotao(){
       statusNuvem("☁ Login da nuvem não terminou. Tenta de novo.");
     }
   };
-  wrap.appendChild(st); wrap.appendChild(btn);
+  var gh=document.createElement("a");
+  gh.id="__githubBtn"; gh.href="https://github.com/LibraryStudioBR/library-studio"; gh.target="_blank"; gh.rel="noopener noreferrer";
+  gh.textContent="🐙 GitHub — painel principal";
+  gh.style.cssText="background:#111827;color:#fff;padding:12px 18px;border:0;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;text-decoration:none;text-align:center";
+  wrap.appendChild(st); wrap.appendChild(gh); wrap.appendChild(btn);
   document.body.appendChild(wrap);
   setInterval(function(){
     wrap.style.display=ehAdmin()?"flex":"none";
