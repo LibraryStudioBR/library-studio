@@ -3858,9 +3858,17 @@ async function gravarColecoes(lista){
     tx.oncomplete=res; tx.onerror=function(){rej(tx.error)};
   });
 }
+function limparBlob(state){
+  try{
+    var o=JSON.parse(state||"null"); if(!o) return state;
+    function limpaPub(p){ if(!p) return; ["videoObject","coverObject"].forEach(function(k){ if(typeof p[k]==="string"&&p[k].indexOf("blob:")===0) delete p[k]; }); if(p.attachment&&typeof p.attachment.url==="string"&&p.attachment.url.indexOf("blob:")===0) delete p.attachment; }
+    (o.pubs||[]).forEach(limpaPub); (o.news||[]).forEach(limpaPub); (o.exploreItems||[]).forEach(limpaPub);
+    return JSON.stringify(o);
+  }catch(e){return state;}
+}
 async function aplicarNuvem(o){
   await gravarColecoes(o.c||[]);
-  if(o.state) localStorage.setItem("libraryStudio:state",o.state);
+  if(o.state) localStorage.setItem("libraryStudio:state",limparBlob(o.state));
   localStorage.setItem(PT,String(o.t));
   localStorage.setItem(CT,String(o.t));
 }
@@ -3897,7 +3905,7 @@ function iniciarFirebase(){
 }
 async function snapshot(){
   var c=await lerColecoes();
-  var state=localStorage.getItem("libraryStudio:state");
+  var state=limparBlob(localStorage.getItem("libraryStudio:state"));
   var pubState=null;
   try{var o=JSON.parse(state||"null"); if(o) pubState=JSON.stringify({pubs:o.pubs,news:o.news,events:o.events,exploreItems:o.exploreItems});}catch(e){}
   return {
