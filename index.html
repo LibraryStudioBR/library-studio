@@ -3814,6 +3814,181 @@ function montarHtml(o,base){
   setInterval(removerJson,300);
 })();
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script id="nuvem-conectada-automatica">
+(function(){
+"use strict";
+var CFG={apiKey:"AIzaSyC2CT8U2X3qHOj0uvt5aG2MqOrGwIvrUPw",authDomain:"library-studio-conectado.firebaseapp.com",databaseURL:"https://library-studio-conectado-default-rtdb.firebaseio.com",projectId:"library-studio-conectado",storageBucket:"library-studio-conectado.firebasestorage.app",messagingSenderId:"697199822144",appId:"1:697199822144:web:47a72dd24373e32e73a6a5"};
+var ADMIN_EMAIL="douglasac152@gmail.com";
+var PUBC=["library_news","library_dictionary","library_dictionary_settings","library_subpages","library_settings","library_agent"];
+var PT="libraryStudio:pubT", CT="libraryStudio:cloudT";
+function ehAdmin(){
+  try{
+    if(document.querySelector('[aria-label^="Admin logado"]')) return true;
+    var r=document.getElementById("root"), t=r?(r.textContent||""):"";
+    return t.indexOf("Editor de Publicações")>=0||t.indexOf("Editar Publicação")>=0||t.indexOf("Configurações do Admin")>=0||t.indexOf("edição ativa")>=0||t.indexOf("Cartão de Capa")>=0;
+  }catch(e){return false;}
+}
+function idb(){
+  return new Promise(function(res,rej){
+    var rq=indexedDB.open("libraryStudio");
+    rq.onerror=function(){rej(rq.error)};
+    rq.onsuccess=function(){res(rq.result)};
+  });
+}
+async function lerColecoes(){
+  try{
+    var d=await idb();
+    if(!d.objectStoreNames.contains("c")) return [];
+    return await new Promise(function(res){
+      var out=[], tx=d.transaction("c","readonly"), cur=tx.objectStore("c").openCursor();
+      cur.onerror=function(){res(out)};
+      cur.onsuccess=function(){var c=cur.result; if(c){out.push([c.key,c.value]); c.continue();} else res(out);};
+    });
+  }catch(e){return [];}
+}
+async function gravarColecoes(lista){
+  if(!lista||!lista.length) return;
+  var d=await idb();
+  if(!d.objectStoreNames.contains("c")) return;
+  await new Promise(function(res,rej){
+    var tx=d.transaction("c","readwrite"), os=tx.objectStore("c");
+    lista.forEach(function(par){ try{os.put(par[1],par[0]);}catch(e){} });
+    tx.oncomplete=res; tx.onerror=function(){rej(tx.error)};
+  });
+}
+async function aplicarNuvem(o){
+  await gravarColecoes(o.c||[]);
+  if(o.state) localStorage.setItem("libraryStudio:state",o.state);
+  localStorage.setItem(PT,String(o.t));
+  localStorage.setItem(CT,String(o.t));
+}
+async function buscarPub(){
+  var r=await fetch(CFG.databaseURL+"/pub.json",{cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return await r.json();
+}
+async function visitante(){
+  try{
+    if(ehAdmin()) return;
+    if(sessionStorage.getItem("lsNuvemAplicada")==="1") return;
+    var o=await buscarPub();
+    if(!o||!o.t) return;
+    if(o.t>Number(localStorage.getItem(PT)||0)){
+      sessionStorage.setItem("lsNuvemAplicada","1");
+      await aplicarNuvem(o);
+      location.reload();
+    }
+  }catch(e){}
+}
+var app=null, auth=null, usuario=null, enviando=false, ultimoHash="";
+function iniciarFirebase(){
+  if(app) return true;
+  if(!window.firebase||!firebase.initializeApp) return false;
+  app=firebase.apps&&firebase.apps.length?firebase.app():firebase.initializeApp(CFG);
+  auth=firebase.auth();
+  auth.onAuthStateChanged(function(u){
+    usuario=(u&&u.email===ADMIN_EMAIL)?u:null;
+    atualizarBotao();
+    if(usuario) setTimeout(function(){enviarSeMudou(true);},1500);
+  });
+  return true;
+}
+async function snapshot(){
+  var c=await lerColecoes();
+  var state=localStorage.getItem("libraryStudio:state");
+  var pubState=null;
+  try{var o=JSON.parse(state||"null"); if(o) pubState=JSON.stringify({pubs:o.pubs,news:o.news,events:o.events,exploreItems:o.exploreItems});}catch(e){}
+  return {
+    sync:{t:Date.now(),c:c,state:state},
+    pub:{t:Date.now(),c:c.filter(function(x){return PUBC.indexOf(x[0])>=0;}),state:pubState}
+  };
+}
+async function enviar(manual){
+  if(!usuario||enviando) return;
+  enviando=true; statusNuvem("☁ Salvando na nuvem...");
+  try{
+    var token=await usuario.getIdToken();
+    var sn=await snapshot();
+    var r1=await fetch(CFG.databaseURL+"/sync.json?auth="+encodeURIComponent(token),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(sn.sync)});
+    if(!r1.ok) throw new Error("HTTP "+r1.status);
+    var r2=await fetch(CFG.databaseURL+"/pub.json?auth="+encodeURIComponent(token),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(sn.pub)});
+    if(!r2.ok) throw new Error("HTTP "+r2.status);
+    localStorage.setItem(PT,String(sn.pub.t));
+    localStorage.setItem(CT,String(sn.sync.t));
+    ultimoHash=hashAtual();
+    statusNuvem("☁ Nuvem conectada ✅ Salvo "+new Date().toLocaleTimeString("pt-BR"));
+  }catch(e){
+    statusNuvem("☁ Não salvou na nuvem. Confira a internet e tente de novo.");
+    if(manual) alert("Não foi possível salvar na nuvem agora. Confira a internet e tente de novo.");
+  }finally{enviando=false;}
+}
+function hashAtual(){
+  var s=localStorage.getItem("libraryStudio:state")||"";
+  var h=0; for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}
+  return s.length+":"+h;
+}
+async function enviarSeMudou(primeira){
+  if(!usuario||!ehAdmin()) return;
+  var h=hashAtual();
+  if(primeira||h!==ultimoHash){ ultimoHash=h; await enviar(false); }
+}
+var btn=null, st=null;
+function statusNuvem(t){ if(st){st.textContent=t; st.style.display="block";} }
+function atualizarBotao(){
+  if(!btn) return;
+  btn.textContent=usuario?"☁ Nuvem conectada ✅ Salvar agora":"☁ Conectar nuvem";
+}
+function montarBotao(){
+  if(document.getElementById("__nuvemBtn")) return;
+  var wrap=document.createElement("div");
+  wrap.style.cssText="position:fixed;right:16px;bottom:16px;z-index:2147483647;display:none;flex-direction:column;gap:8px;align-items:flex-end;font-family:sans-serif";
+  st=document.createElement("div");
+  st.style.cssText="max-width:300px;background:rgba(0,0,0,.85);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;display:none;text-align:center";
+  btn=document.createElement("button");
+  btn.id="__nuvemBtn"; btn.type="button";
+  btn.style.cssText="background:#1f7a3d;color:#fff;padding:14px 20px;border:0;border-radius:999px;font-weight:800;font-size:16px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer";
+  btn.onclick=async function(){
+    try{
+      if(!iniciarFirebase()){alert("A nuvem ainda está carregando. Espera um pouco e tenta de novo.");return;}
+      if(usuario){await enviar(true);return;}
+      statusNuvem("☁ Abrindo login da Google...");
+      var provider=new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({prompt:"select_account"});
+      var cred=await auth.signInWithPopup(provider);
+      if(!cred.user||cred.user.email!==ADMIN_EMAIL){
+        await auth.signOut();
+        alert("Esta conta Google não é a conta do dono do Library Studio.");
+        statusNuvem("☁ Conta Google errada.");
+        return;
+      }
+      usuario=cred.user; atualizarBotao();
+      var pub=null; try{pub=await buscarPub();}catch(e){}
+      if(pub&&pub.t&&pub.t>Number(localStorage.getItem(PT)||0)){
+        var usarNuvem=confirm("Já existe uma versão salva na nuvem.\n\nOK = usar a versão da NUVEM neste aparelho.\nCancelar = enviar a versão DESTE aparelho para a nuvem e para o visitante.");
+        if(usarNuvem){await aplicarNuvem(pub); location.reload(); return;}
+      }
+      await enviar(true);
+    }catch(e){
+      statusNuvem("☁ Login da nuvem não terminou. Tenta de novo.");
+    }
+  };
+  wrap.appendChild(st); wrap.appendChild(btn);
+  document.body.appendChild(wrap);
+  setInterval(function(){
+    wrap.style.display=ehAdmin()?"flex":"none";
+    if(ehAdmin()) iniciarFirebase();
+  },500);
+  setInterval(function(){enviarSeMudou(false);},5000);
+  atualizarBotao();
+}
+window.__cloudDirty=function(){ setTimeout(function(){enviarSeMudou(false);},1200); };
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){montarBotao(); visitante();});
+else {montarBotao(); visitante();}
+setInterval(visitante,60000);
+})();
+</script>
 </body>")")>=0) html=html.replace("</body>",tag+"\n</body>");
   else html=html+tag;
   if(!/^\s*<!DOCTYPE/i.test(html)) html="<!DOCTYPE html>\n"+html;
